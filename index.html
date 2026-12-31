@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CapCut Creator Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101426;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:25px 5px}
+h1{color:#a99aff;font-size:27px}
+p{color:#b9bdd0;line-height:1.5}
+.card{background:#1d2540;padding:18px;border-radius:16px;margin:15px 0}
+label{display:block;margin:13px 0 7px}
+select,input,textarea{width:100%;padding:13px;border:1px solid #485174;border-radius:9px;background:#11182c;color:white;font-size:15px}
+button{background:#8265ff;color:white;border:0;padding:14px;border-radius:9px;font-weight:bold;width:100%;margin-top:14px}
+#result{white-space:pre-wrap;line-height:1.7;color:#e2e3ff}
+.small{font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<h1>✨ AI CapCut Creator</h1>
+<p>Your free TikTok and CapCut content studio</p>
+</header>
+
+<div class="card">
+<h3>🎬 Content Generator</h3>
+
+<label>Choose content type</label>
+<select id="type">
+<option value="romantic">Romantic video</option>
+<option value="cinematic">Cinematic video</option>
+<option value="funny">Funny video</option>
+<option value="slow">Slow motion video</option>
+<option value="nature">Nature video</option>
+<option value="viral">Viral video idea</option>
+</select>
+
+<label>Language</label>
+<select id="lang">
+<option value="English">English</option>
+<option value="Urdu">Urdu</option>
+<option value="Both">English + Urdu</option>
+</select>
+
+<label>Describe your video</label>
+<input id="topic" placeholder="Example: Couple walking in rain">
+
+<button onclick="generate()">Generate Content 🚀</button>
+</div>
+
+<div class="card">
+<h3>💡 Your Results</h3>
+<div id="result">Your captions, video prompts and hashtags will appear here.</div>
+<button onclick="copyResult()">📋 Copy Results</button>
+</div>
+
+<div class="card">
+<h3>🔥 Creator Tips</h3>
+<p>• Use vertical 9:16 videos.</p>
+<p>• Make the first 2 seconds attractive.</p>
+<p>• Use smooth transitions and good timing.</p>
+<p>• Create original reusable CapCut templates.</p>
+</div>
+
+<p class="small">Made for CapCut and TikTok creators ❤️</p>
+
+<script>
+function generate(){
+let type=document.getElementById('type').value;
+let lang=document.getElementById('lang').value;
+let topic=document.getElementById('topic').value.trim() || 'beautiful cinematic moments';
+
+let data={
+romantic:['Love looks beautiful in every moment ❤️','محبت ہر لمحے میں خوبصورت لگتی ہے ❤️','Romantic cinematic scene, soft lighting, emotional atmosphere, smooth slow motion, vertical 9:16.'],
+cinematic:['Every frame tells a story 🎬','ہر منظر ایک کہانی سناتا ہے 🎬','Create a cinematic sequence of '+topic+', dramatic lighting, professional camera movement, vertical 9:16.'],
+funny:['Life is better with laughter 😂','زندگی ہنسی سے خوبصورت ہے 😂','Create a funny entertaining scene about '+topic+', expressive reactions, quick cuts, vertical 9:16.'],
+slow:['Slow moments, beautiful memories ✨','سست لمحات، خوبصورت یادیں ✨','Smooth slow motion video of '+topic+', elegant transitions, detailed visuals, vertical 9:16.'],
+nature:['Nature is the best artist 🌿','قدرت سب سے بہترین فنکار ہے 🌿','Beautiful nature footage of '+topic+', cinematic colors, smooth camera movement, vertical 9:16.'],
+viral:['Stop scrolling! Watch till the end 🔥','رکیے! آخر تک ضرور دیکھیں 🔥','Create an engaging short video about '+topic+', strong opening hook, surprising ending, vertical 9:16.']
+};
+let d=data[type];
+let caption=lang==='Urdu'?d[1]:lang==='Both'?d[0]+'\n'+d[1]:d[0];
+document.getElementById('result').textContent=
+'CAPTION:\n'+caption+
+'\n\nAI VIDEO PROMPT:\n'+d[2]+
+'\n\nSEO KEYWORDS:\nCapCut template, viral video, TikTok editing, '+topic+
+'\n\nHASHTAGS:\n#CapCut #ViralVideo #TikTok #VideoEditing #FYP #Trending';
+}
+function copyResult(){
+let t=document.getElementById('result').textContent;
+if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Select and copy the results manually.'));
+else alert('Select and copy the results manually.');
+}
+</script>
+</body>
+</html>
